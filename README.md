@@ -3,8 +3,8 @@
 Satellite-based agricultural monitoring platform for a small study area near
 Poznan, Poland.
 
-> Project status: planning and requirements validation. No processing pipeline
-> has been implemented yet.
+> Project status: the initial Python CLI and test environment are ready.
+> Sentinel-2 processing is planned for the proof of concept.
 
 AgroMonitoring is an educational, end-to-end geospatial data engineering project.
 It discovers Sentinel-2 Level-2A observations, processes multispectral raster
@@ -14,6 +14,25 @@ and publishes the results through an interactive web application.
 The project is intentionally developed in small, verifiable iterations. The
 first milestone is a local proof of concept; the final milestone is a public
 Docker Compose deployment on a resource-constrained VPS.
+
+## Quick start
+
+With Python 3.12 and [uv](https://docs.astral.sh/uv/getting-started/installation/),
+run these commands from the repository root.
+
+```shell
+uv sync --locked
+uv run --locked agromonitoring --help
+uv run --locked pytest
+```
+
+With Docker running, build the image and display the CLI help. The second
+command runs the same test suite as GitHub Actions.
+
+```shell
+docker compose run --rm --build processing
+docker compose run --rm processing pytest
+```
 
 ## Project goals
 
@@ -202,6 +221,7 @@ deployment.
 - [x] Field-boundary access risk identified
 - [x] VPS constraints incorporated into the design
 - [x] Initial implementation plan documented
+- [x] Python CLI, smoke test, and Docker development setup added
 - [ ] Exact AOI selected and committed
 - [ ] Repository foundation created
 - [ ] First STAC discovery command implemented
