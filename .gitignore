@@ -1,5 +1,6 @@
-# Local project planning
+# Local project planning and instructions
 docs/implementation-plan.md
+/AGENTS.md
 
 # Environment variables and secrets
 .env

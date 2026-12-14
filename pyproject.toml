@@ -10,9 +10,11 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = []
 
+# При установке пакета эта запись связывает команду agromonitoring с main().
 [project.scripts]
 agromonitoring = "agromonitoring.cli:main"
 
+# Pytest нужен для разработки и проверок.
 [dependency-groups]
 dev = ["pytest>=9,<10"]
 

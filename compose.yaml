@@ -1,3 +1,4 @@
 services:
+  # docker compose run запускает справку CLI или переданную команду, например pytest.
   processing:
     build: .
